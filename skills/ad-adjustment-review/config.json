@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "paths": {
+    "ad_source_dir": "D:\\Work\\带的产品\\运营日志\\广告信息源\\3-广告",
+    "ad_source_glob": "IB&KK-Eva-*.xlsx",
+    "out_dir": "D:\\Work\\带的产品\\Skills产出\\亚马逊运营\\广告调整效果复盘",
+    "python": "C:\\Users\\ZhangYihui\\.workbuddy\\binaries\\python\\envs\\eva\\Scripts\\python.exe"
+  },
+  "ledger": {
+    "feishu_spreadsheet_token": "AUbWsImw2hYlRrt9TuPcLo1xnxb",
+    "wiki_url": "https://eposeidon.feishu.cn/wiki/DUHDwmGUfisj5Ukfp1PcfCWmnIc?sheet=5bEVZd",
+    "sheet_id": "5bEVZd",
+    "sheet_name": "广告",
+    "col": {
+      "product": 0,
+      "campaign": 4,
+      "ad_group": 5,
+      "ad_type": 7,
+      "targeting": 8,
+      "manual": 9,
+      "status": 10,
+      "target_acos": 20,
+      "note_start": 19,
+      "note_end": 37
+    },
+    "group_prefix": ["reelscasting |", "reelsspinning |", "reelsspin cast |"],
+    "fetch_cmd": "lark-cli sheets +csv-get --spreadsheet-token AUbWsImw2hYlRrt9TuPcLo1xnxb --sheet-name 广告 --range A1:AL500 --format json --output-path <out_dir>\\ledger.json"
+  },
+  "review": {
+    "window_days": 7,
+    "min_post_days": 5,
+    "min_spend": 3.0,
+    "stopped_spend": 0.5,
+    "default_target_acos": 0.30
+  },
+  "thresholds": {
+    "put_rel_up": 0.15,
+    "put_fail_spend_drop": -0.20,
+    "put_fail_rel_down": -0.20,
+    "put_acos_worsen": 0.08,
+    "cut_spend_down": -0.15,
+    "cut_rel_tolerance": -0.10,
+    "cut_fail_rel_down": -0.20,
+    "cut_acos_worsen": 0.10,
+    "flat_spend": 0.10,
+    "flat_orders": 0.20,
+    "p0_spend": 5.0,
+    "ctr_low": 0.002,
+    "ctr_min_imp_per_day": 500
+  },
+  "feishu_writeback": {
+    "overview_sheet": "调整效果总览",
+    "detail_sheet": "调整效果复盘明细",
+    "strategy": "in-place-refresh",
+    "note": "按名字匹配子表，存在则清空重写、不存在则新建；只写固定区域，不碰台账「广告」与「共享表」"
+  }
+}
